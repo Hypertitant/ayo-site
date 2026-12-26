@@ -1,4 +1,4 @@
-const APK_URL = ''; // lien https de l’APK
+const APK_URL = 'https://github.com/Hypertitant/ayo-site/releases/latest/download/app-release.apk';
 const $ = i => document.getElementById(i);
 const say = t => { $('msg').textContent = t; };
 async function api(url, body, key) {
