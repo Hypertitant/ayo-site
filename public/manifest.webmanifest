@@ -1,0 +1,14 @@
+{
+  "name": "Les Chroniques d'Ayo",
+  "short_name": "Ayo",
+  "description": "Trace, Calcule, Réveille les saisons avec Ayo au Bénin.",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFD60A",
+  "theme_color": "#FFD60A",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

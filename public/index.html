@@ -1,6 +1,8 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les Chroniques d’Ayo — Trace, Calcule, Réveille</title><meta name="description" content="Les Chroniques d’Ayo : un jeu où l’enfant trace des chiffres pour avancer dans une aventure au Bénin."><link rel="stylesheet" href="/style.css"></head><body>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les Chroniques d’Ayo — Trace, Calcule, Réveille</title><meta name="description" content="Les Chroniques d’Ayo : un jeu où l’enfant trace des chiffres pour avancer dans une aventure au Bénin."><meta name="theme-color" content="#FFD60A"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-16.png" sizes="16x16"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="icon" href="/favicon-48.png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css"></head><body>
+<div class="page-loader" aria-hidden="true"><div class="loader-block loader-jaune"></div><div class="loader-block loader-violet"></div><div class="loader-mark"><img src="/brand/symbole-sans-fond.svg" alt=""><span>Ayo</span><div class="loader-bar"><i></i></div></div></div>
+
 <header class="site-header">
-  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">1</span>Ayo</a>
+  <a class="brand" href="/"><img class="brand-logo" src="/brand/logo-sans-fond.svg" alt="Les Chroniques d’Ayo"></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Ouvrir le menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
 </header>
 <div class="menu-panel" id="menu-panel" hidden>
@@ -44,11 +46,11 @@
     <div class="pin-stage">
       <div class="journey-track">
 
-        <article class="stop" style="--stop-bg:#1F6F78;--stop-ink:#FBF7EE;--stop-num:#F2A93B">
+        <article class="stop" style="--stop-bg:var(--jaune);--stop-ink:var(--indigo);--stop-num:var(--violet);--focus:var(--indigo)">
           <div class="parallax" aria-hidden="true">
-            <div class="layer layer-sky" data-speed="0.3"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><circle cx="900" cy="120" r="78" fill="#F2A93B"/><path d="M120 150h150M340 100h110M980 230h130" stroke="#FBF7EE" stroke-width="10" stroke-linecap="square"/></svg></div>
-            <div class="layer layer-village" data-speed="0.85"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice"><g fill="#FBF7EE" stroke="#14213D" stroke-width="8"><path d="M120 250 200 180l80 70z"/><rect x="135" y="250" width="130" height="90"/><path d="M430 230 520 155l90 75z"/><rect x="445" y="230" width="150" height="110"/><path d="M770 260 850 190l80 70z"/><rect x="785" y="260" width="130" height="80"/></g><g stroke="#14213D" stroke-width="10"><path d="M150 340v150M245 340v150M460 340v150M575 340v150M800 340v150M900 340v150"/></g><g fill="none" stroke="#C4553A" stroke-width="9" stroke-linecap="round"><path d="M320 330V190M320 190l-55-35M320 190l55-35M320 190l-45 30M320 190l45 30"/></g></svg></div>
-            <div class="layer layer-water" data-speed="1.4"><svg viewBox="0 0 1200 260" preserveAspectRatio="none"><rect width="1200" height="260" fill="#14213D"/><path d="M0 40h240M320 90h280M700 45h340M80 160h360M560 180h420M200 225h260" stroke="#FBF7EE" stroke-width="8"/></svg></div>
+            <div class="layer layer-sky" data-speed="0.3"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><circle cx="900" cy="120" r="78" fill="var(--jaune)"/><path d="M120 150h150M340 100h110M980 230h130" stroke="var(--kaolin)" stroke-width="10" stroke-linecap="square"/></svg></div>
+            <div class="layer layer-village" data-speed="0.85"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice"><g fill="var(--kaolin)" stroke="var(--indigo)" stroke-width="8"><path d="M120 250 200 180l80 70z"/><rect x="135" y="250" width="130" height="90"/><path d="M430 230 520 155l90 75z"/><rect x="445" y="230" width="150" height="110"/><path d="M770 260 850 190l80 70z"/><rect x="785" y="260" width="130" height="80"/></g><g stroke="var(--indigo)" stroke-width="10"><path d="M150 340v150M245 340v150M460 340v150M575 340v150M800 340v150M900 340v150"/></g><g fill="none" stroke="var(--framboise)" stroke-width="9" stroke-linecap="round"><path d="M320 330V190M320 190l-55-35M320 190l55-35M320 190l-45 30M320 190l45 30"/></g></svg></div>
+            <div class="layer layer-water" data-speed="1.4"><svg viewBox="0 0 1200 260" preserveAspectRatio="none"><rect width="1200" height="260" fill="var(--indigo)"/><path d="M0 40h240M320 90h280M700 45h340M80 160h360M560 180h420M200 225h260" stroke="var(--kaolin)" stroke-width="8"/></svg></div>
           </div>
           <span class="stop_num" aria-hidden="true">01</span>
           <img class="stop_photo" src="/img/arenas/ganvie.jpg" alt="Le village lacustre de Ganvié" loading="lazy">
@@ -60,11 +62,11 @@
           <img class="stop_guardian" src="/img/tosegla.webp" alt="Tɔsègla" loading="lazy">
         </article>
 
-        <article class="stop" style="--stop-bg:#F2A93B;--stop-ink:#14213D;--stop-num:#FBF7EE">
+        <article class="stop" style="--stop-bg:var(--violet);--stop-ink:var(--blanc);--stop-num:var(--jaune);--focus:var(--jaune)">
           <div class="parallax" aria-hidden="true">
-            <div class="layer layer-sky" data-speed="0.3"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><circle cx="260" cy="130" r="70" fill="#FBF7EE"/><path d="M720 140h180M960 210h160" stroke="#14213D" stroke-width="10"/></svg></div>
-            <div class="layer layer-village" data-speed="0.85"><svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice"><g fill="#1F6F78" stroke="#14213D" stroke-width="8"><path d="M100 260 200 170l100 90z"/><rect x="118" y="260" width="164" height="160"/><path d="M650 220 780 120l130 100z"/><rect x="675" y="220" width="210" height="200"/></g><rect x="0" y="420" width="1200" height="60" fill="#14213D"/></svg></div>
-            <div class="layer layer-water" data-speed="1.4"><svg viewBox="0 0 1200 220" preserveAspectRatio="none"><rect width="1200" height="220" fill="#C4553A"/><path d="M80 60h260M520 110h300M900 50h220M200 170h340" stroke="#FBF7EE" stroke-width="8"/></svg></div>
+            <div class="layer layer-sky" data-speed="0.3"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><circle cx="260" cy="130" r="70" fill="var(--kaolin)"/><path d="M720 140h180M960 210h160" stroke="var(--indigo)" stroke-width="10"/></svg></div>
+            <div class="layer layer-village" data-speed="0.85"><svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice"><g fill="var(--turquoise)" stroke="var(--indigo)" stroke-width="8"><path d="M100 260 200 170l100 90z"/><rect x="118" y="260" width="164" height="160"/><path d="M650 220 780 120l130 100z"/><rect x="675" y="220" width="210" height="200"/></g><rect x="0" y="420" width="1200" height="60" fill="var(--indigo)"/></svg></div>
+            <div class="layer layer-water" data-speed="1.4"><svg viewBox="0 0 1200 220" preserveAspectRatio="none"><rect width="1200" height="220" fill="var(--framboise)"/><path d="M80 60h260M520 110h300M900 50h220M200 170h340" stroke="var(--kaolin)" stroke-width="8"/></svg></div>
           </div>
           <span class="stop_num" aria-hidden="true">02</span>
           <img class="stop_photo" src="/img/arenas/ouidah.jpg" alt="La plage et les cochons de mer d’Ouidah" loading="lazy">
@@ -76,11 +78,11 @@
           <img class="stop_guardian" src="/img/okun_doo.webp" alt="Okùn-Dóò" loading="lazy">
         </article>
 
-        <article class="stop" style="--stop-bg:#1D3B34;--stop-ink:#FBF7EE;--stop-num:#F2A93B">
+        <article class="stop" style="--stop-bg:var(--kaolin);--stop-ink:var(--indigo);--stop-num:var(--framboise);--focus:var(--indigo)">
           <div class="parallax" aria-hidden="true">
-            <div class="layer layer-sky" data-speed="0.3"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><circle cx="960" cy="140" r="66" fill="#F2A93B"/><path d="M160 120h150M440 180h120" stroke="#FBF7EE" stroke-width="10"/></svg></div>
-            <div class="layer layer-village" data-speed="0.85"><svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice"><g fill="#14213D" stroke="#FBF7EE" stroke-width="8"><path d="M0 380 220 180 420 380zM340 400 620 150 900 400zM760 390 980 200 1200 390z"/></g></svg></div>
-            <div class="layer layer-water" data-speed="1.4"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><rect width="1200" height="200" fill="#14213D"/><path d="M40 60h320M480 120h280M860 50h260" stroke="#F2A93B" stroke-width="8"/></svg></div>
+            <div class="layer layer-sky" data-speed="0.3"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><circle cx="960" cy="140" r="66" fill="var(--jaune)"/><path d="M160 120h150M440 180h120" stroke="var(--kaolin)" stroke-width="10"/></svg></div>
+            <div class="layer layer-village" data-speed="0.85"><svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice"><g fill="var(--indigo)" stroke="var(--kaolin)" stroke-width="8"><path d="M0 380 220 180 420 380zM340 400 620 150 900 400zM760 390 980 200 1200 390z"/></g></svg></div>
+            <div class="layer layer-water" data-speed="1.4"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><rect width="1200" height="200" fill="var(--indigo)"/><path d="M40 60h320M480 120h280M860 50h260" stroke="var(--orange)" stroke-width="8"/></svg></div>
           </div>
           <span class="stop_num" aria-hidden="true">03</span>
           <img class="stop_photo" src="/img/arenas/abomey.jpg" alt="La forêt d’Abomey" loading="lazy">
@@ -92,11 +94,11 @@
           <img class="stop_guardian" src="/img/oba_koko.webp" alt="Oba-Kòkó" loading="lazy">
         </article>
 
-        <article class="stop" style="--stop-bg:#C4553A;--stop-ink:#FBF7EE;--stop-num:#14213D">
+        <article class="stop" style="--stop-bg:var(--orange);--stop-ink:var(--indigo);--stop-num:var(--jaune);--focus:var(--indigo)">
           <div class="parallax" aria-hidden="true">
-            <div class="layer layer-sky" data-speed="0.3"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="120" r="72" fill="#F2A93B"/><path d="M800 160h200" stroke="#FBF7EE" stroke-width="10"/></svg></div>
-            <div class="layer layer-village" data-speed="0.85"><svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice"><g fill="#1D3B34" stroke="#FBF7EE" stroke-width="8"><path d="M0 380 250 210 500 380zM430 400 760 190 1090 400zM900 390 1080 250 1200 350v110z"/></g></svg></div>
-            <div class="layer layer-water" data-speed="1.4"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><rect width="1200" height="200" fill="#F2A93B"/><path d="M60 70h300M520 130h360" stroke="#14213D" stroke-width="8"/></svg></div>
+            <div class="layer layer-sky" data-speed="0.3"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="120" r="72" fill="var(--jaune)"/><path d="M800 160h200" stroke="var(--kaolin)" stroke-width="10"/></svg></div>
+            <div class="layer layer-village" data-speed="0.85"><svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice"><g fill="var(--violet)" stroke="var(--kaolin)" stroke-width="8"><path d="M0 380 250 210 500 380zM430 400 760 190 1090 400zM900 390 1080 250 1200 350v110z"/></g></svg></div>
+            <div class="layer layer-water" data-speed="1.4"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><rect width="1200" height="200" fill="var(--jaune)"/><path d="M60 70h300M520 130h360" stroke="var(--indigo)" stroke-width="8"/></svg></div>
           </div>
           <span class="stop_num" aria-hidden="true">04</span>
           <img class="stop_photo" src="/img/arenas/pendjari.jpg" alt="La savane de Pendjari" loading="lazy">
@@ -108,11 +110,11 @@
           <img class="stop_guardian" src="/img/kinni_pendjari.webp" alt="Kinnì-Pendjari" loading="lazy">
         </article>
 
-        <article class="stop" style="--stop-bg:#14213D;--stop-ink:#FBF7EE;--stop-num:#F2A93B">
+        <article class="stop" style="--stop-bg:var(--indigo);--stop-ink:var(--blanc);--stop-num:var(--jaune);--focus:var(--jaune)">
           <div class="parallax" aria-hidden="true">
-            <div class="layer layer-sky" data-speed="0.3"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><circle cx="880" cy="130" r="76" fill="#C4553A"/><path d="M140 150h180M440 100h140" stroke="#FBF7EE" stroke-width="10"/></svg></div>
-            <div class="layer layer-village" data-speed="0.85"><svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice"><g fill="#C4553A" stroke="#FBF7EE" stroke-width="8"><path d="M0 380 180 210 360 380zM280 400 540 170 800 400zM720 390 960 220 1200 390z"/></g><g fill="#FBF7EE" stroke="#14213D" stroke-width="7"><rect x="420" y="290" width="100" height="110"/><path d="M410 290 470 235l110 55z"/></g></svg></div>
-            <div class="layer layer-water" data-speed="1.4"><svg viewBox="0 0 1200 210" preserveAspectRatio="none"><rect width="1200" height="210" fill="#1D3B34"/><path d="M50 60h260M400 120h320M820 55h300" stroke="#F2A93B" stroke-width="8"/></svg></div>
+            <div class="layer layer-sky" data-speed="0.3"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><circle cx="880" cy="130" r="76" fill="var(--framboise)"/><path d="M140 150h180M440 100h140" stroke="var(--kaolin)" stroke-width="10"/></svg></div>
+            <div class="layer layer-village" data-speed="0.85"><svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice"><g fill="var(--framboise)" stroke="var(--kaolin)" stroke-width="8"><path d="M0 380 180 210 360 380zM280 400 540 170 800 400zM720 390 960 220 1200 390z"/></g><g fill="var(--kaolin)" stroke="var(--indigo)" stroke-width="7"><rect x="420" y="290" width="100" height="110"/><path d="M410 290 470 235l110 55z"/></g></svg></div>
+            <div class="layer layer-water" data-speed="1.4"><svg viewBox="0 0 1200 210" preserveAspectRatio="none"><rect width="1200" height="210" fill="var(--violet)"/><path d="M50 60h260M400 120h320M820 55h300" stroke="var(--orange)" stroke-width="8"/></svg></div>
           </div>
           <span class="stop_num" aria-hidden="true">05</span>
           <img class="stop_photo" src="/img/arenas/natitingou.jpg" alt="Les collines de Natitingou" loading="lazy">
@@ -153,12 +155,12 @@
         <p>Chaque chiffre trace fait venir un nouveau gardien. Seize d’entre eux t’attendent dans la démo.</p>
       </div>
       <div class="deck">
-        <article class="g-card" style="--card-bg:#FBF7EE"><img src="/img/boue.webp" alt="Boue-Boue" loading="lazy"><h3>Boue-Boue</h3><p>Ganvié · 60 PV</p></article>
-        <article class="g-card" style="--card-bg:#F2A93B"><img src="/img/tosegla.webp" alt="Tɔsègla" loading="lazy"><h3>Tɔsègla</h3><p>Ganvié · 135 PV</p></article>
-        <article class="g-card" style="--card-bg:#FBF7EE"><img src="/img/okun_doo.webp" alt="Okùn-Dóò" loading="lazy"><h3>Okùn-Dóò</h3><p>Ouidah · 185 PV</p></article>
-        <article class="g-card" style="--card-bg:#F2A93B"><img src="/img/oba_koko.webp" alt="Oba-Kòkó" loading="lazy"><h3>Oba-Kòkó</h3><p>Abomey · 140 PV</p></article>
-        <article class="g-card card-extra" style="--card-bg:#FBF7EE"><img src="/img/jisin.webp" alt="Jìsin" loading="lazy"><h3>Jìsin</h3><p>Abomey · 235 PV</p></article>
-        <article class="g-card card-extra" style="--card-bg:#F2A93B"><img src="/img/hewi.webp" alt="Héwì" loading="lazy"><h3>Héwì</h3><p>Natitingou · 290 PV</p></article>
+        <article class="g-card" style="--card-bg:var(--kaolin)"><img src="/img/boue.webp" alt="Boue-Boue" loading="lazy"><h3>Boue-Boue</h3><p>Ganvié · 60 PV</p></article>
+        <article class="g-card" style="--card-bg:var(--jaune)"><img src="/img/tosegla.webp" alt="Tɔsègla" loading="lazy"><h3>Tɔsègla</h3><p>Ganvié · 135 PV</p></article>
+        <article class="g-card" style="--card-bg:var(--kaolin)"><img src="/img/okun_doo.webp" alt="Okùn-Dóò" loading="lazy"><h3>Okùn-Dóò</h3><p>Ouidah · 185 PV</p></article>
+        <article class="g-card" style="--card-bg:var(--jaune)"><img src="/img/oba_koko.webp" alt="Oba-Kòkó" loading="lazy"><h3>Oba-Kòkó</h3><p>Abomey · 140 PV</p></article>
+        <article class="g-card card-extra" style="--card-bg:var(--kaolin)"><img src="/img/jisin.webp" alt="Jìsin" loading="lazy"><h3>Jìsin</h3><p>Abomey · 235 PV</p></article>
+        <article class="g-card card-extra" style="--card-bg:var(--jaune)"><img src="/img/hewi.webp" alt="Héwì" loading="lazy"><h3>Héwì</h3><p>Natitingou · 290 PV</p></article>
       </div>
       <a class="btn" href="/boss">Voir tous les gardiens</a>
     </div>

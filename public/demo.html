@@ -1,11 +1,7 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Démo · Les Chroniques d’Ayo</title><link rel="stylesheet" href="/style.css"><style>#demo{max-width:760px;text-align:center}#q{font-family:inherit}#sc{height:220px;border:4px solid var(--indigo);background-size:cover;background-position:center;position:relative;overflow:hidden}
-#sc img{position:absolute;bottom:6px;max-height:170px;max-width:40%;transition:transform .2s}#me{left:5%}#foe{right:5%}
-#fx{left:35%;opacity:0;pointer-events:none}
-.bars{display:flex;justify-content:space-between;gap:8px;margin:6px 0}progress{width:100%;accent-color:var(--safran)}.bars div{flex:1}
-button,select{margin:3px;padding:8px 12px;border:4px solid var(--indigo);border-radius:0;background:var(--safran);color:var(--indigo);font-weight:700}button:disabled{opacity:.35}
-canvas{box-sizing:border-box;width:100%;max-width:560px;aspect-ratio:2/1;background:var(--ardoise);border:6px solid var(--safran);border-radius:0;touch-action:none}
-#q{font-size:26px;color:var(--terre);font-weight:800}</style></head><body><header class="site-header">
-  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">1</span>Ayo</a>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Démo · Les Chroniques d’Ayo</title><meta name="theme-color" content="#FFD60A"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-16.png" sizes="16x16"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="icon" href="/favicon-48.png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css"></head><body>
+<div class="page-loader" aria-hidden="true"><div class="loader-block loader-jaune"></div><div class="loader-block loader-violet"></div><div class="loader-mark"><img src="/brand/symbole-sans-fond.svg" alt=""><span>Ayo</span><div class="loader-bar"><i></i></div></div></div>
+<header class="site-header">
+  <a class="brand" href="/"><img class="brand-logo" src="/brand/logo-sans-fond.svg" alt="Les Chroniques d’Ayo"></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Ouvrir le menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
 </header>
 <div class="menu-panel" id="menu-panel" hidden>
@@ -18,12 +14,35 @@ canvas{box-sizing:border-box;width:100%;max-width:560px;aspect-ratio:2/1;backgro
     <li><a href="/telecharger">Télécharger <svg class="menu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v17M9 15l7 7 7-7M5 27h22"/></svg></a></li>
   </ul>
   <div class="menu-foot"><a href="/confidentialite">Confidentialité</a><a href="/admin">Administration</a></div>
-</div><main id="demo"><div class="page-head"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="56" height="32"/><path d="M16 26v12M10 32h12M44 28h4M50 36h4"/></svg><div><p class="eyebrow">À jouer tout de suite</p><h1>La démo</h1></div></div><p>Choisis un gardien, une attaque, puis trace la réponse.</p>
-<select id="sel" aria-label="Adversaire"></select> <button id="next" hidden>Gardien suivant</button>
-<div id="sc"><img id="me" alt="Ayo"><img id="foe" alt=""><img id="fx" alt=""></div>
-<div class="bars"><div><span id="h1"></span><progress id="p1"></progress></div><div><span id="h2"></span><progress id="p2"></progress></div></div>
-<div id="msg"></div><div id="moves"></div><div id="q"></div><canvas id="cv" width="600" height="300"></canvas>
-<div id="act"></div></main>
+</div>
+<main id="demo" class="demo-scene">
+  <div class="page-head"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="56" height="32"/><path d="M16 26v12M10 32h12M44 28h4M50 36h4"/></svg><div><p class="eyebrow">À jouer tout de suite</p><h1>La démo</h1></div></div>
+  <p class="demo-lead">Choisis un gardien, une attaque, puis trace la réponse.</p>
+
+  <div class="journey-film" aria-label="Les lieux du voyage">
+    <div class="film-stops" id="film-stops">
+      <button type="button" class="film-stop" title="Choisir Ganvié">Ganvié</button><button type="button" class="film-stop" title="Choisir Ouidah">Ouidah</button><button type="button" class="film-stop" title="Choisir Forêt d’Abomey">Forêt d’Abomey</button><button type="button" class="film-stop" title="Choisir Monument de l’Amazone">Monument de l’Amazone</button><button type="button" class="film-stop" title="Choisir Nikki">Nikki</button><button type="button" class="film-stop" title="Choisir Pendjari">Pendjari</button><button type="button" class="film-stop" title="Choisir Natitingou">Natitingou</button>
+    </div>
+    <label class="demo-select">Chapitre <select id="sel" aria-label="Adversaire"></select></label>
+  </div>
+
+  <section class="arena" id="arena" aria-label="Scène de combat">
+    <div class="arena-top"><span class="arena-place" id="arena-place">Ganvié</span><span class="arena-combo" id="arena-combo"></span><span class="arena-count" id="arena-count">1 / 16</span></div>
+    <div id="sc"><img id="me" alt="Ayo"><img id="foe" alt=""><img id="fx" alt=""></div>
+    <div class="bars"><div><span id="h1"></span><progress id="p1"></progress></div><div><span id="h2"></span><progress id="p2"></progress></div></div>
+  </section>
+
+  <div id="msg" role="status" aria-live="polite"></div>
+  <div id="moves" aria-label="Attaques"></div>
+
+  <section class="trace-desk" aria-label="Tablette de tracé">
+    <div class="trace-head"><span class="trace-badge">À toi de tracer</span><div id="q"></div></div>
+    <canvas id="cv" width="600" height="300" aria-label="Trace le chiffre dans la case"></canvas>
+    <p class="trace-tip">Trace au doigt ou à la souris dans la bonne case.</p>
+    <div id="act"></div>
+  </section>
+  <button id="next" hidden>Gardien suivant</button>
+</main>
 <script>const D=[["boue", "Boue-Boue", ["/img/boue.webp", "/img/boue_surpris.webp", "/img/boue_attaque.webp", "/img/boue_touche.webp"], "/img/atk_boue.webp", "/img/arenas/ganvie.jpg", "012", 0, 60, 0, [["Petit élan", 8]], "Ganvié"], ["erinmi", "Erinmì", ["/img/erinmi.webp", "/img/erinmi_surpris.webp", "/img/erinmi_attaque.webp", "/img/erinmi_touche.webp"], "/img/atk_erinmi.webp", "/img/arenas/ganvie.jpg", "012", 0, 90, 0, [["Grosses bulles", 12]], "Ganvié"], ["tosegla", "Tɔsègla", ["/img/tosegla.webp", "/img/tosegla_surpris.webp", "/img/tosegla_attaque.webp", "/img/tosegla_touche.webp"], "/img/atk_tosegla.webp", "/img/arenas/ganvie.jpg", "012", 0, 135, 0, [["Bulle de Vase", 15], ["Saut de Nénuphar", 19], ["Raz-de-Lagune", 23]], "Ganvié"], ["bernard", "Bernard-Cauris", ["/img/bernard.webp", "/img/bernard_surpris.webp", "/img/bernard_attaque.webp", "/img/bernard_touche.webp"], "/img/atk_bernard.webp", "/img/arenas/ouidah.jpg", "012345", 2, 60, 1, [["Petit élan", 8]], "Ouidah"], ["kpete", "Kpètè", ["/img/kpete.webp", "/img/kpete_surpris.webp", "/img/kpete_attaque.webp", "/img/kpete_touche.webp"], "/img/atk_kpete.webp", "/img/arenas/ouidah.jpg", "012345", 2, 110, 1, [["Roulement", 14]], "Ouidah"], ["okun_doo", "Okùn-Dóò", ["/img/okun_doo.webp", "/img/okun_doo_surpris.webp", "/img/okun_doo_attaque.webp", "/img/okun_doo_touche.webp"], "/img/atk_okun_doo.webp", "/img/arenas/ouidah.jpg", "012345", 2, 185, 1, [["Pince d’Écume", 18], ["Coquille-Bouclier", 22], ["Marée de Sable", 26]], "Ouidah"], ["nuage", "Nuage-Pluie", ["/img/nuage.webp", "/img/nuage_surpris.webp", "/img/nuage_attaque.webp", "/img/nuage_touche.webp"], "/img/atk_nuage.webp", "/img/arenas/abomey.jpg", "01234567", 3, 60, 0, [["Petit élan", 8]], "Forêt d’Abomey"], ["noix", "Noix-Folle", ["/img/noix.webp", "/img/noix_surpris.webp", "/img/noix_attaque.webp", "/img/noix_touche.webp"], "/img/atk_noix.webp", "/img/arenas/abomey.jpg", "01234567", 3, 60, 1, [["Petit élan", 8]], "Forêt d’Abomey"], ["oba_koko", "Oba-Kòkó", ["/img/oba_koko.webp", "/img/oba_koko_surpris.webp", "/img/oba_koko_attaque.webp", "/img/oba_koko_touche.webp"], "/img/atk_oba_koko.webp", "/img/arenas/abomey.jpg", "01234567", 3, 140, 2, [["Feinte malicieuse", 18]], "Forêt d’Abomey"], ["jisin", "Jìsin", ["/img/jisin.webp", "/img/jisin_surpris.webp", "/img/jisin_attaque.webp", "/img/jisin_touche.webp"], "/img/atk_jisin.webp", "/img/arenas/abomey.jpg", "01234567", 3, 235, 0, [["Plume-Éclair", 21], ["Averse Arc-en-ciel", 25], ["Bourrasque Royale", 29]], "Forêt d’Abomey"], ["mino_ke", "Minò-Kè", ["/img/mino_ke.webp", "/img/mino_ke_surpris.webp", "/img/mino_ke_attaque.webp", "/img/mino_ke_touche.webp"], "/img/atk_mino_ke.webp", "/img/arenas/amazone.jpg", "01234567", 4, 245, 2, [["Parade du Bouclier", 21], ["Élan Agoodjié", 25], ["Cri de Courage", 29]], "Monument de l’Amazone"], ["duma_gaani", "Duma-Gaaní", ["/img/duma_gaani.webp", "/img/duma_gaani_surpris.webp", "/img/duma_gaani_attaque.webp", "/img/duma_gaani_touche.webp"], "/img/atk_duma_gaani.webp", "/img/arenas/nikki.jpg", "01234567", 5, 255, 1, [["Galop Royal", 22], ["Fanfare de la Gaani", 26], ["Ruade Étoilée", 30]], "Nikki"], ["puff", "Puff-Sable", ["/img/puff.webp", "/img/puff_surpris.webp", "/img/puff_attaque.webp", "/img/puff_touche.webp"], "/img/atk_puff.webp", "/img/arenas/pendjari.jpg", "01234567", 6, 60, 1, [["Petit élan", 8]], "Pendjari"], ["kinni_pendjari", "Kinnì-Pendjari", ["/img/kinni_pendjari.webp", "/img/kinni_pendjari_surpris.webp", "/img/kinni_pendjari_attaque.webp", "/img/kinni_pendjari_touche.webp"], "/img/atk_kinni_pendjari.webp", "/img/arenas/pendjari.jpg", "01234567", 6, 270, 0, [["Rugissement Solaire", 23], ["Bond d’Acacia", 27], ["Éclat de Savane", 31]], "Pendjari"], ["agbo", "Agbo", ["/img/agbo.webp", "/img/agbo_surpris.webp", "/img/agbo_attaque.webp", "/img/agbo_touche.webp"], "/img/atk_agbo.webp", "/img/arenas/natitingou.jpg", "0123456789", 6, 160, 1, [["Rempart d’argile", 20]], "Natitingou"], ["hewi", "Héwì", ["/img/hewi.webp", "/img/hewi_surpris.webp", "/img/hewi_attaque.webp", "/img/hewi_touche.webp"], "/img/atk_hewi.webp", "/img/arenas/natitingou.jpg", "0123456789", 6, 290, 1, [["Tourbillon d’Ocre", 24], ["Regard du Masque", 28], ["Tempête d’Harmattan", 32]], "Natitingou"]],A={"colere": "/img/ayo/colere.png", "surprise": "/img/ayo/surprise.png", "peur": "/img/ayo/peur.png", "victoire": "/img/ayo/victoire.png", "ayo_front": "/img/ayo/ayo_front.png"},S={"parle_grave": "/audio/parle_grave.wav", "defaite": "/audio/defaite.wav", "subit": "/audio/subit.wav", "secret": "/audio/secret.wav", "soin": "/audio/soin.wav", "touche": "/audio/touche.wav", "echec": "/audio/echec.wav", "attaque": "/audio/attaque.wav", "victoire": "/audio/victoire.wav", "bouclier": "/audio/bouclier.wav", "parle_moyen": "/audio/parle_moyen.wav", "riposte": "/audio/riposte.wav", "parle_aigu": "/audio/parle_aigu.wav"},G={"0": [[0.5, 0, 0.9, 0.2, 0.9, 0.8, 0.5, 1, 0.1, 0.8, 0.1, 0.2, 0.5, 0]], "1": [[0.2, 0.28, 0.6, 0, 0.6, 1]], "2": [[0.15, 0.25, 0.35, 0.03, 0.65, 0.03, 0.85, 0.25, 0.75, 0.5, 0.15, 1, 0.9, 1]], "3": [[0.15, 0.1, 0.55, 0, 0.85, 0.2, 0.7, 0.4, 0.4, 0.48, 0.75, 0.55, 0.9, 0.75, 0.6, 1, 0.12, 0.9]], "4": [[0.65, 0, 0.05, 0.68, 0.95, 0.68], [0.68, 0.3, 0.68, 1]], "5": [[0.2, 0, 0.15, 0.45, 0.55, 0.38, 0.85, 0.52, 0.9, 0.75, 0.65, 0.98, 0.35, 1, 0.1, 0.88], [0.2, 0, 0.85, 0]], "6": [[0.75, 0, 0.3, 0.35, 0.1, 0.7, 0.4, 1, 0.85, 0.85, 0.8, 0.55, 0.45, 0.48, 0.15, 0.65]], "7": [[0.05, 0, 0.95, 0, 0.35, 1]], "8": [[0.5, 0.48, 0.15, 0.25, 0.5, 0, 0.85, 0.25, 0.5, 0.48, 0.1, 0.75, 0.5, 1, 0.9, 0.75, 0.5, 0.48]], "9": [[0.85, 0.3, 0.5, 0.52, 0.15, 0.3, 0.5, 0, 0.85, 0.3, 0.75, 0.65, 0.35, 1]]};
 const $=i=>document.getElementById(i),cv=$('cv'),x=cv.getContext('2d'),R=n=>Math.floor(Math.random()*n);
 const play=n=>{new Audio(S[n]).play().catch(()=>{})};
@@ -75,4 +94,4 @@ const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-6)*600/
 cv.onpointerdown=e=>{if(busy||move==1)return;const p=at(e),k=Math.max(0,Math.min(ans.length-1,Math.floor(p[0]*ans.length/600)));boxes[k].push(draw=[p]);cv.setPointerCapture(e.pointerId);paint()};
 cv.onpointermove=e=>{if(draw){draw.push(at(e));paint()}};cv.onpointerup=cv.onpointercancel=()=>draw=null;
 start();
-</script><script src="/site.js"></script></body></html>
+</script><script src="/site.js"></script><script src="/demo-ui.js"></script></body></html>
