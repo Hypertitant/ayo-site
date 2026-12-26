@@ -1,9 +1,17 @@
-*{box-sizing:border-box}body{margin:0;background:#10243f;color:#fff;font:17px/1.6 system-ui,sans-serif}
-nav{display:flex;flex-wrap:wrap;gap:18px;padding:14px 20px;background:#1b365d;position:sticky;top:0;z-index:2}nav b,h1,h2,h3{color:#ffc93c}a{color:#fff}
-main{max-width:1040px;margin:auto;padding:20px}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15}footer{text-align:center;padding:30px}
-.hero{display:flex;flex-wrap:wrap;gap:30px;align-items:center}.hero>*{flex:1 1 300px}img{max-width:100%}.hero img{border-radius:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:16px 0}article{background:#1b365d;border-radius:16px;padding:16px;text-align:center}
-article ul{list-style:none;padding:0}.face{height:180px;object-fit:contain}.fx{height:130px;object-fit:contain}
-.btn,button{display:inline-block;background:#ffc93c;color:#10243f;border:0;border-radius:30px;padding:9px 18px;font-weight:700;cursor:pointer;text-decoration:none;margin:2px}
-.alt{background:#cfe0ff}[aria-disabled]{opacity:.5}label{display:block;margin:10px 0}input:not([type=checkbox]),select,textarea{display:block;width:100%;max-width:520px;padding:9px;border-radius:8px;border:0;font:inherit}
-.hp{position:absolute;left:-9999px}.big{font-size:2rem}#pads{display:flex;gap:10px;flex-wrap:wrap}canvas{background:#1f2a2e;border:4px solid #b9813a;border-radius:12px;touch-action:none;width:180px;height:220px}
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+*{box-sizing:border-box}:root{--nuit:#14213d;--lagune:#1f6f78;--ardoise:#1d3b34;--ocre:#f2a93b;--kaolin:#fbf7ee;--gold:#f2a93b;--ink:#fbf7ee}
+body{margin:0;background:var(--nuit);color:var(--kaolin);font:17px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3,nav b{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.1}h1{font-size:clamp(2.2rem,6vw,4.2rem);margin:.4em 0}h2{font-size:1.8rem}a{color:var(--kaolin)}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(20px,calc(50% - 540px));position:sticky;top:0;z-index:2;background:#14213dee;border-bottom:1px solid #fff2}
+nav b{font-size:1.6rem;color:var(--ocre);margin-right:auto}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+main{max-width:1080px;margin:auto;padding:28px 20px}footer{text-align:center;padding:32px}img{max-width:100%}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center;min-height:65vh}
+.slate{background:var(--ardoise);border:12px solid #a9743a;border-radius:24px;padding:20px;transform:rotate(2deg)}
+.slate svg{display:block;width:100%;max-height:360px}.trace{stroke-dasharray:400;stroke-dashoffset:400;animation:t 2.4s .5s forwards}@keyframes t{to{stroke-dashoffset:0}}
+.map{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}.map figure{flex:0 0 250px;margin:0;scroll-snap-align:start}.map img{height:320px;width:100%;object-fit:cover;border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:16px 0}article{background:#ffffff0f;border-radius:18px;padding:18px;text-align:center}article ul{list-style:none;padding:0}.face{height:180px;object-fit:contain}.fx{height:130px;object-fit:contain}
+.btn,button{display:inline-block;background:var(--ocre);color:var(--nuit);border:0;border-radius:12px;padding:11px 20px;font:700 1rem 'Atkinson Hyperlegible',sans-serif;cursor:pointer;text-decoration:none;margin:3px}
+.alt{background:transparent;color:var(--kaolin);box-shadow:inset 0 0 0 2px var(--lagune)}[aria-disabled]{opacity:.5}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label{display:block;margin:10px 0}input:not([type=checkbox]),select,textarea{display:block;width:100%;max-width:520px;margin-inline:0;padding:10px;border-radius:10px;border:0;font:inherit}#demo select{margin:auto}
+.hp{position:absolute;left:-9999px}.big{font-size:2rem}#pads{display:flex;gap:10px;flex-wrap:wrap}canvas{background:var(--ardoise);border:5px solid #a9743a;border-radius:14px;touch-action:none;width:180px;height:220px}#demo canvas{width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){.trace{animation:none;stroke-dashoffset:0}}[hidden]{display:none!important}
