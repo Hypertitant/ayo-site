@@ -1,1 +1,18 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administration · Les Chroniques d’Ayo</title><meta name="description" content="Les Chroniques d’Ayo : un jeu où l’enfant trace des chiffres pour avancer dans une aventure au Bénin."><link rel="stylesheet" href="/style.css"></head><body><nav><b>Ayo</b><a href="/">Accueil</a><a href="/boss">Boss</a><a href="/demo">Démo</a><a href="/tracer">Tracer</a><a href="/avis">Avis</a><a href="/telecharger">Télécharger</a></nav><main><h1>Administration</h1><label>Clé<input type="password" id="key"></label><p><button class="btn" id="load">Afficher les avis</button> <button class="btn alt" id="export">Exporter les tracés</button></p><label>Importer le traces.jsonl du jeu<input type="file" id="file" accept=".jsonl"></label><p id="msg"></p><div id="list" class="grid"></div></main><footer><a href="/confidentialite">Confidentialité</a></footer><script src="/app.js"></script></body></html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administration · Les Chroniques d’Ayo</title><meta name="description" content="Les Chroniques d’Ayo : un jeu où l’enfant trace des chiffres pour avancer dans une aventure au Bénin."><link rel="stylesheet" href="/style.css"></head><body><header class="site-header">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">1</span>Ayo</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Ouvrir le menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</header>
+<div class="menu-panel" id="menu-panel" hidden>
+  <ul>
+    <li><a href="/">Accueil <svg class="menu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11M8 13v15h16V13"/></svg></a></li>
+    <li><a href="/boss">Boss <svg class="menu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 8v9c0 7-5 11-12 13C9 28 4 24 4 17V8z"/></svg></a></li>
+    <li><a href="/demo">Démo <svg class="menu-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="16"/><path d="M9 13v6M6 16h6M21 14h2M24 18h2"/></svg></a></li>
+    <li><a href="/tracer">Tracer <svg class="menu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27 9 26 27 8l-3-3L6 23zM22 6l4 4"/></svg></a></li>
+    <li><a href="/avis">Avis <svg class="menu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v17H13l-7 5v-5H4zM10 13h12M10 18h8"/></svg></a></li>
+    <li><a href="/telecharger">Télécharger <svg class="menu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v17M9 15l7 7 7-7M5 27h22"/></svg></a></li>
+  </ul>
+  <div class="menu-foot"><a href="/confidentialite">Confidentialité</a><a href="/admin">Administration</a></div>
+</div><main><div class="page-head"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="28" width="40" height="28"/><path d="M22 28V20a10 10 0 0 1 20 0v8M32 40v8"/></svg><div><p class="eyebrow">Espace réservé</p><h1>Administration</h1></div></div><div class="panel"><label>Clé<input type="password" id="key"></label><p><button class="btn" id="load">Afficher les avis</button> <button class="btn alt" id="export">Exporter les tracés</button></p><label>Importer le traces.jsonl du jeu<input type="file" id="file" accept=".jsonl"></label><p id="msg"></p></div><div id="list" class="grid"></div></main><footer class="site-footer">
+  <span class="foot-brand">Les Chroniques d’Ayo</span>
+  <nav><a href="/confidentialite">Confidentialité</a><a href="/admin">Administration</a></nav>
+</footer><script src="/app.js"></script><script src="/site.js"></script></body></html>
