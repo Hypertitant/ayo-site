@@ -16,8 +16,8 @@ if ($('f')) {
     e.preventDefault();
     try {
       const fd = new FormData(e.target);
-      const r = await fetch('https://silentforms.com/api/submit', { method: 'POST', body: fd });
-      if (!r.ok) throw new Error('Service indisponible, réessayez.');
+      const r = await fetch('https://silentforms.com/api/submit', { method: 'POST', body: fd, redirect: 'manual' });
+      if (r.type !== 'opaqueredirect' && !r.ok) throw new Error('Service indisponible, réessayez.');
       e.target.reset();
       say('Merci ! Votre message a bien été envoyé.');
     } catch (x) { say(x.message); }
@@ -50,8 +50,8 @@ if ($('pads')) {
       fd.append('number', number);
       fd.append('trace_count', String(traces.length));
       fd.append('traces', JSON.stringify(traces));
-      const r = await fetch('https://silentforms.com/api/submit', { method: 'POST', body: fd });
-      if (!r.ok) throw new Error('Service indisponible, réessayez.');
+      const r = await fetch('https://silentforms.com/api/submit', { method: 'POST', body: fd, redirect: 'manual' });
+      if (r.type !== 'opaqueredirect' && !r.ok) throw new Error('Service indisponible, réessayez.');
       say('Merci !');
       next();
     } catch (x) { say(x.message); }
