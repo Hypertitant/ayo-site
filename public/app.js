@@ -14,12 +14,16 @@ if ($('apk') && APK_URL) { const a = $('apk'); a.href = APK_URL; a.textContent =
 if ($('f')) {
   $('f').onsubmit = async e => {
     e.preventDefault();
-    try { await api('/api/avis', Object.fromEntries(new FormData(e.target))); e.target.reset(); say('Merci ! Votre message sera relu avant publication.'); }
-    catch (x) { say(x.message); }
+    try {
+      const fd = new FormData(e.target);
+      const r = await fetch('https://silentforms.com/api/submit', { method: 'POST', body: fd });
+      if (!r.ok) throw new Error('Service indisponible, réessayez.');
+      e.target.reset();
+      say('Merci ! Votre message a bien été envoyé.');
+    } catch (x) { say(x.message); }
   };
-  api('/api/avis').then(j => j.items.forEach(a => $('list').append(card(`${'★'.repeat(a.note)} ${a.name || 'Anonyme'}`, a.text)))).catch(() => {});
+  api('/api/avis').then(j => j.items.forEach(a => $('list').append(card('\u2605'.repeat(a.note) + '\u2606'.repeat(5 - a.note) + ' ' + (a.name || 'Anonyme'), a.text)))).catch(() => {});
 }
-
 if ($('pads')) {
   let number, boxes;
   const next = () => {
@@ -37,10 +41,20 @@ if ($('pads')) {
   };
   $('clear').onclick = next;
   $('send').onclick = async () => {
-    if (!$('ok').checked) return say('Cochez la case d’autorisation.');
+    if (!$('ok').checked) return say("Cochez la case d'autorisation.");
     if (boxes.some(b => !b.length)) return say('Remplis toutes les cases.');
-    try { await api('/api/traces', { traces: boxes.map((strokes, i) => ({ label: +number[i], number, source: 'site', strokes })) }); say('Merci !'); next(); }
-    catch (x) { say(x.message); }
+    try {
+      const traces = boxes.map((strokes, i) => ({ label: +number[i], number, source: 'site', strokes }));
+      const fd = new FormData();
+      fd.append('accessKey', '795049831ebc445c16bdec3cc2b4b6c1f00aa07e03c3d7d822eedaebd82b117f');
+      fd.append('number', number);
+      fd.append('trace_count', String(traces.length));
+      fd.append('traces', JSON.stringify(traces));
+      const r = await fetch('https://silentforms.com/api/submit', { method: 'POST', body: fd });
+      if (!r.ok) throw new Error('Service indisponible, réessayez.');
+      say('Merci !');
+      next();
+    } catch (x) { say(x.message); }
   };
   next();
 }
