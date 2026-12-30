@@ -1,15 +1,15 @@
 /* Les Chroniques d'Ayo — identité DESIGN.md : flat design, mobile first */
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chewy&family=Gaegu:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chewy&display=swap');
 
 :root {
   /* Palette unique — DESIGN.md */
-  --jaune: #FFD60A;      /* couleur principale : fonds, icônes */
-  --violet: #5B2BE0;     /* fond secondaire, boutons principaux (texte blanc) */
-  --turquoise: #2EE6D6;  /* personnage */
-  --framboise: #FF2E6E;  /* accents */
-  --orange: #FF8A00;     /* étoile, récompenses */
-  --indigo: #14213D;     /* textes */
-  --kaolin: #FBF7EE;     /* fond de lecture */
+  --jaune: #E3B45A;      /* couleur principale : fonds, icônes */
+  --violet: #1B365D;     /* fond secondaire, boutons principaux (texte blanc) */
+  --turquoise: #0F766E;  /* personnage */
+  --framboise: #A8432F;  /* accents */
+  --orange: #C26A3E;     /* étoile, récompenses */
+  --indigo: #142847;     /* textes */
+  --kaolin: #FAF5EC;     /* fond de lecture */
   --blanc: #FFFFFF;      /* texte sur violet */
 
   /* Alias pour les styles inline existants (demo.html) */
@@ -26,7 +26,7 @@
   --line: 4px;
   --pad: 20px;
   --titre: 'Chewy', cursive;
-  --texte: 'Gaegu', cursive;
+  --texte: 'Chewy', cursive;
   --lecture: 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
 
@@ -36,7 +36,7 @@ body {
   margin: 0;
   background: var(--jaune);
   color: var(--indigo);
-  font: 700 19px/1.45 var(--texte);
+  font: 400 19px/1.45 var(--texte);
   overflow-x: hidden;
 }
 body.menu-open { overflow: hidden; }
@@ -926,3 +926,33 @@ article li + li { border-top: var(--line) solid var(--violet); }
 
 #pads { display: flex; gap: 10px; flex-wrap: wrap; }
 canvas:not(#cv) { background: var(--indigo); border: 6px solid var(--violet); border-radius: 0; touch-action: none; width: 180px; height: 220px; }
+
+/* ---------- Allure du jeu : fond crème, plaques et bannières à motifs, frise de cauris ---------- */
+body { background: var(--kaolin); }
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px; pointer-events: none;
+  background: url(/img/ui/cauri.webp) 0 50% / 12px 12px repeat-x var(--indigo);
+  border-block: 1.5px solid var(--jaune);
+}
+.btn, .btn-outline, .cta-band .btn, .cta-band .btn-outline:not(:hover), #act button, #next {
+  background: url(/img/ui/plaque.webp) center / 100% 100% no-repeat transparent;
+  border: 0; color: var(--indigo); padding: 16px 38px; min-height: 58px;
+}
+.btn:hover, .btn-outline:hover, .cta-band .btn:not(.btn-outline):hover, .cta-band .btn-outline:hover, #act button:hover, #next:hover {
+  background: url(/img/ui/plaque.webp) center / 100% 100% no-repeat transparent;
+  border: 0; color: var(--indigo); filter: brightness(1.08);
+}
+.motif, .g-card, .dl-card, .panel-jaune {
+  border: 18px solid transparent;
+  border-image: url(/img/ui/banniere.webp) 90 fill / 26px stretch;
+  background: transparent; color: var(--indigo);
+}
+.bloc { padding: 56px var(--pad); text-align: center; max-width: 1100px; margin: 0 auto; }
+.carte-img { width: 100%; height: auto; border-radius: 14px; }
+.amis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-bottom: 18px; }
+.amis figure { margin: 0; padding: 8px; }
+.amis img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; margin: 0 auto 10px; }
+.cauris img { display: inline; vertical-align: middle; }
+.cta-band .btn:not(.btn-outline), .cta-band .btn:not(.btn-outline):hover {
+  background: url(/img/ui/plaque.webp) center / 100% 100% no-repeat transparent; border: 0;
+}
